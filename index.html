@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System — Venus, Jupiter & Saturn</title>
+    <style>
+        body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  overflow: hidden;
+}
+
+.stars {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  border-radius: 50%;
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Солнце */
+        .sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 96px;
+            height: 96px;
+            background: radial-gradient(circle, #fff9c4, #fbc02d, #e65100);
+            box-shadow: 0 0 45px rgba(255, 179, 0, 0.55);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.orbit-mercury { width: 170px; height: 170px; }
+.orbit-venus { width: 250px; height: 250px; }
+.orbit-earth { width: 340px; height: 340px; }
+.orbit-mars { width: 440px; height: 440px; }
+.orbit-jupiter { width: 590px; height: 590px; }
+.orbit-saturn { width: 770px; height: 770px; }
+.orbit-uranus { width: 920px; height: 920px; }
+.orbit-neptune { width: 1060px; height: 1060px; }
+
+
+        /* Планеты на орбитах вокруг Солнца */
+        .mercury,
+        .venus,
+        .earth,
+        .mars,
+        .jupiter,
+        .saturn,
+        .uranus,
+        .neptune {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+        }
+
+        /* Меркурий (~88 дней -> 12 / (88/365.25) ≈ 49.8s? Нет: быстрее Земли в ~4.15 раза -> 12 / 4.15 ≈ 2.89s) */
+        .mercury {
+            width: 10px;
+            height: 10px;
+            background-color: #a5a5a5;
+            animation: orbit-mercury 2.89s linear infinite;
+        }
+
+        /* Венера (~224.7 дней -> медленнее Земли в ~1.625 раза -> 12 * 1.625 = 19.5s) */
+        .venus {
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle at 35% 35%, #ffe082, #d4a017);
+            animation: orbit-venus 19.5s linear infinite;
+        }
+
+        /* Земля (база: 365.25 дней = 12s) */
+        .earth {
+            width: 26px;
+            height: 26px;
+            background: radial-gradient(circle at 30% 30%, #64b5f6, #1565c0);
+            animation: orbit-earth 12s linear infinite;
+        }
+
+        .moon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background-color: #cfd8dc;
+            border-radius: 50%;
+            animation: orbit-moon 1.6s linear infinite;
+        }
+
+        /* Марс (~687 дней -> медленнее Земли в ~1.88 раза -> 12 * 1.88 = 22.57s) */
+        .mars {
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle at 30% 30%, #ff8a65, #c62828);
+            animation: orbit-mars 22.57s linear infinite;
+        }
+
+        .phobos {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background-color: rgb(172, 150, 117);
+            border-radius: 50%;
+            animation: orbit-phobos 1.1s linear infinite;
+        }
+
+        .deimos {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 3px;
+            height: 3px;
+            background-color: rgb(146, 127, 97);
+            border-radius: 50%;
+            animation: orbit-deimos 2.1s linear infinite;
+        }
+
+        /* Юпитер (~11.86 земных лет -> 12 * 11.86 = 142.32s) */
+        .jupiter {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(
+                180deg,
+                #d7ccc8 0%,
+                #c88a5b 25%,
+                #e6ccb2 50%,
+                #a1623b 75%,
+                #d7ccc8 100%
+            );
+            animation: orbit-jupiter 142.32s linear infinite;
+        }
+
+        /* Сатурн (~29.45 земных лет -> 12 * 29.45 = 353.4s) */
+        .saturn {
+            width: 44px;
+            height: 44px;
+            background: radial-gradient(circle at 35% 35%, #fff3c4, #d9b36c, #9e7b3b);
+            animation: orbit-saturn 353.4s linear infinite;
+        }
+
+       
+         .saturn::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 78px;
+            height: 22px;
+            border: 4px solid rgba(222, 194, 138, 0.7);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(-18deg);
+            pointer-events: none;
+        } 
+
+      .uranus {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 35% 35%, #c2e9fb, #87cefa);
+    animation: orbit-uranus 1008s linear infinite;
+}
+
+.neptune {
+    width: 38px;
+    height: 38px;
+    background: radial-gradient(circle at 35% 35%, #4169e1, #1e90ff, #00bfff);
+    animation: orbit-neptune 1978s linear infinite;
+}
+
+
+
+        /* Орбиты вокруг Солнца */
+        @keyframes orbit-mercury {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(85px) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg) translateX(85px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-venus {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(125px) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg) translateX(125px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-earth {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(170px) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg) translateX(170px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-mars {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(220px) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg) translateX(220px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-jupiter {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(295px) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg) translateX(295px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-saturn {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(385px) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg) translateX(385px) rotate(-360deg); }
+        }
+
+        /* Спутники */
+        @keyframes orbit-moon {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(21px) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg) translateX(21px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-phobos {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(12px) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg) translateX(12px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-deimos {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(18px) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg) translateX(18px) rotate(-360deg); }
+        }
+       @keyframes orbit-uranus {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(460px) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg) translateX(460px) rotate(-360deg); }
+}
+
+@keyframes orbit-neptune {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(530px) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg) translateX(530px) rotate(-360deg); }
+}
+
+      
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="stars"></div>
+        <div class="sun"></div>
+        <div class="sun"></div>
+<div class="orbit orbit-mercury"></div>
+<div class="orbit orbit-venus"></div>
+<div class="orbit orbit-earth"></div>
+<div class="orbit orbit-mars"></div>
+<div class="orbit orbit-jupiter"></div>
+<div class="orbit orbit-saturn"></div>
+<div class="orbit orbit-uranus"></div>
+<div class="orbit orbit-neptune"></div>
+<div class="mercury"></div>
+        <div class="mercury"></div>
+        <div class="venus"></div>
+        <div class="earth">
+            <div class="moon"></div>
+        </div>
+        <div class="mars">
+            <div class="phobos"></div>
+            <div class="deimos"></div>
+        </div>
+        <div class="jupiter"></div>
+        <div class="saturn"></div>
+        <div class="uranus"></div>
+        <div class="neptune"></div>
+    </div>
+
+    <script>
+       const stars = document.querySelector('.stars');
+const count = 250; // Количество звёзд (можно поставить 500 и больше)
+let shadows = [];
+
+for (let i = 0; i < count; i++) {
+  const x = Math.floor(Math.random() * 100);
+  const y = Math.floor(Math.random() * 100);
+  const opacity = Math.random().toFixed(2); // Разная яркость для глубины
+  shadows.push(`${x}vw ${y}vh rgba(255, 255, 255, ${opacity})`);
+}
+
+stars.style.boxShadow = shadows.join(', ');
+
+        </script>
+</body>
+</html>
